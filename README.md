@@ -11,7 +11,7 @@ A small React + TypeScript app that drafts emails, cover letters, essays, resear
 - **Write a draft** from your own points. Anything you did not provide is left as a `[bracketed prompt]`; facts and sources are never invented.
 - **Humanize** with a free AI model (Llama 3.3 70B) that runs on Cloudflare Workers AI. Visitors need no account, key or download. Every paragraph is checked, and a rewrite that loses a number, quotation, citation or link is thrown away.
 - **Pattern score** before and after, with the reasons behind it.
-- **Real detector links** that copy your text and open GPTZero, ZeroGPT or QuillBot.
+- **Real detector links** that copy your text and open Paperpal, Winston AI or QuillBot.
 - **Optional Claude mode** under More options, with your own paid Anthropic API key. The key stays in the browser tab.
 
 ## About the score
