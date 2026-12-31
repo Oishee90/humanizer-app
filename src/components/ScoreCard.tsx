@@ -30,7 +30,7 @@ export function ScoreCard({ before, after }: { before: Score; after: Score }) {
         <p className="muted">Still in the text: {[...new Set(after.phrases.map((p) => p.toLowerCase()))].join(', ')}</p>
       )}
       <p className="note">
-        This counts writing patterns only. It is not an AI detection result: real detectors can still flag text that scores low here.
+        This counts writing patterns and missing details. It is not an AI detection result, and real detectors can still flag text that scores low here.
       </p>
     </div>
   );

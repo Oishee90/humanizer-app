@@ -1,10 +1,12 @@
 import { useMemo, useRef, useState } from 'react';
 import { AiSettings } from './components/AiSettings';
+import { PersonalPanel } from './components/PersonalPanel';
 import { ScoreCard } from './components/ScoreCard';
 import { Segmented } from './components/Segmented';
 import { draftWithClaude, rewriteWithClaude } from './lib/claude';
 import { createDraft, FIELDS, type Values } from './lib/drafts';
 import { humanize } from './lib/humanize';
+import { applyDetail, findGeneric } from './lib/review';
 import { scoreText } from './lib/score';
 import { countWords } from './lib/text';
 import { DEFAULT_TONE, DOC_LABELS, type DocType, type Strength, type Tone } from './lib/types';
@@ -35,6 +37,8 @@ export function App() {
   const [text, setText] = useState('');
   const [tone, setTone] = useState<Tone>(DEFAULT_TONE.email);
   const [strength, setStrength] = useState<Strength>('full');
+  const [details, setDetails] = useState('');
+  const [voice, setVoice] = useState('');
   const [result, setResult] = useState('');
   const [original, setOriginal] = useState('');
   const [status, setStatus] = useState('');
@@ -47,6 +51,7 @@ export function App() {
 
   const before = useMemo(() => scoreText(original, docType), [original, docType]);
   const after = useMemo(() => scoreText(result, docType), [result, docType]);
+  const generic = useMemo(() => findGeneric(result, docType), [result, docType]);
   const fields = FIELDS[docType];
   const canDraft = fields.every((f) => !f.required || values[f.id]?.trim());
 
@@ -105,7 +110,7 @@ export function App() {
     if (apiKey) {
       setResult('');
       await withClaude('rewrite', async (signal) => {
-        setResult(await rewriteWithClaude(apiKey, text, options, setResult, signal));
+        setResult(await rewriteWithClaude(apiKey, text, options, { details, voice }, setResult, signal));
         setStatus('Rewritten with Claude');
       });
     } else {
@@ -147,7 +152,7 @@ export function App() {
       </header>
 
       <main>
-        <p className="lede">Draft it, then rewrite it in plain, natural English.</p>
+        <p className="lede">Clear out the filler, then put yourself in it.</p>
 
         <Segmented
           label="Document type"
@@ -225,6 +230,18 @@ export function App() {
                     <button type="button" className="quiet" onClick={() => setText(SAMPLE)}>Try a sample</button>
                   )}
                 </div>
+                {apiKey && (
+                  <div className="personal-inputs">
+                    <label>
+                      <span>Your own details (optional)</span>
+                      <textarea rows={3} value={details} placeholder="True facts, examples and opinions to work in" onChange={(e) => setDetails(e.target.value)} />
+                    </label>
+                    <label>
+                      <span>Something you wrote before (optional)</span>
+                      <textarea rows={3} value={voice} placeholder="Claude will follow this style" onChange={(e) => setVoice(e.target.value)} />
+                    </label>
+                  </div>
+                )}
                 {busy ? (
                   <button type="button" className="primary" onClick={() => request.current?.abort()}>Stop</button>
                 ) : (
@@ -263,6 +280,13 @@ export function App() {
                 </div>
                 {busy !== 'rewrite' && result && (
                   <>
+                    <PersonalPanel
+                      items={generic}
+                      onApply={(sentence, detail, how) => {
+                        setResult(applyDetail(result, sentence, detail, how));
+                        setStatus('Your words were added');
+                      }}
+                    />
                     <ScoreCard before={before} after={after} />
                     <div className="detectors">
                       <p>Test it in a real detector. Your text is copied, so just paste it there.</p>
