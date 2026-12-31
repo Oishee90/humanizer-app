@@ -23,7 +23,7 @@ One run each on 31 December 2026. This is a small check, not a benchmark.
 | Text | ZeroGPT | QuillBot |
 | --- | --- | --- |
 | Built-in sample after the local rewrite | 100% AI | 100% AI |
-| Same sample rewritten from scratch by Claude Opus (in a separate session, not through the app) | 100% AI | 0% AI |
+| Same sample rewritten from scratch by Claude Opus (outside the app, same style rules) | 100% AI | 0% AI |
 | Same topic with specific details, written by an AI for this test | 100% AI | 0% AI |
 | Opening of Darwin's *Voyage of the Beagle* (human, 1839) | 0% AI | not tested |
 
