@@ -15,8 +15,8 @@ const KEY_STORAGE = 'humanizer.key';
 const SAMPLE = `In today's fast-paced world, remote work plays a crucial role in shaping how individuals collaborate. Moreover, it is important to note that numerous companies utilize digital tools in order to facilitate communication. Furthermore, remote work has the ability to improve focus, and it does not require a daily commute, which saves employees several hours every week. Additionally, teams can leverage a wide range of platforms to stay connected. In conclusion, remote work is a testament to how technology can transform the workplace.`;
 
 const DETECTORS = [
-  { name: 'GPTZero', url: 'https://gptzero.me/' },
-  { name: 'ZeroGPT', url: 'https://www.zerogpt.com/' },
+  { name: 'Paperpal', url: 'https://paperpal.com/tools/ai-detector' },
+  { name: 'Winston AI', url: 'https://gowinston.ai/' },
   { name: 'QuillBot', url: 'https://quillbot.com/ai-content-detector' },
 ];
 
