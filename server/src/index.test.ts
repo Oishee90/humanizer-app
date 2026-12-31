@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import worker, { type Env } from './index';
 import { MAX_CHARS } from './prompt';
 
-const SITE = 'https://devauni.github.io';
+const SITE = 'https://oishee90.github.io';
 const good = { text: 'Hello there.', docType: 'essay', tone: 'neutral' };
 const env = (run: Env['AI']['run'] = async () => ({ response: ' Hi. ' }), success = true): Env => ({
   AI: { run }, LIMITER: { limit: async () => ({ success }) }, MODEL: 'm', ALLOWED_ORIGINS: `${SITE},http://localhost:4173`,
