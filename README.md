@@ -16,6 +16,8 @@ A small React + TypeScript app that drafts emails, cover letters, essays, resear
 
 The percentage is a transparent estimate based on stock phrases, sentence rhythm, repeated openers and stiff wording. It is not a trained AI detector. Commercial detectors use different methods, disagree with each other and make mistakes, so no tool can guarantee a given result. Follow your school's or employer's rules on AI use.
 
+**Measured on 31 December 2026:** the app's built-in sample dropped from 74% to 16% on the pattern score after rewriting, but ZeroGPT and QuillBot both still rated the rewritten text 100% AI. Swapping words and sentence shapes does not hide generic content. Specific details in your own words matter far more.
+
 ## Run it locally
 
 ```bash

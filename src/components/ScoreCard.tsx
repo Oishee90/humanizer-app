@@ -1,7 +1,7 @@
 import { MIN_WORDS, type Score } from '../lib/score';
 
 const verdict = (n: number): string =>
-  n <= 20 ? 'Reads naturally' : n <= 45 ? 'Some machine-like patterns' : 'Many machine-like patterns';
+  n <= 20 ? 'Few machine-like patterns' : n <= 45 ? 'Some machine-like patterns' : 'Many machine-like patterns';
 const tier = (n: number): string => (n <= 20 ? 'good' : n <= 45 ? 'fair' : 'poor');
 
 export function ScoreCard({ before, after }: { before: Score; after: Score }) {
@@ -30,7 +30,7 @@ export function ScoreCard({ before, after }: { before: Score; after: Score }) {
         <p className="muted">Still in the text: {[...new Set(after.phrases.map((p) => p.toLowerCase()))].join(', ')}</p>
       )}
       <p className="note">
-        This is our own pattern estimate, lower is better. GPTZero, Turnitin and others work differently and can give a very different number.
+        This counts writing patterns only. It is not an AI detection result: real detectors can still flag text that scores low here.
       </p>
     </div>
   );
