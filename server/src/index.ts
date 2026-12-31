@@ -1,4 +1,4 @@
-import { DOC_NAMES, systemPrompt, TONES } from './prompt';
+import { DOC_NAMES, MAX_CHARS, systemPrompt, TONES } from './prompt';
 
 export interface Env {
   AI: { run(model: string, input: object): Promise<unknown> };
@@ -6,8 +6,6 @@ export interface Env {
   MODEL: string;
   ALLOWED_ORIGINS: string;
 }
-
-export const MAX_CHARS = 4000;
 
 /** Models answer in one of two shapes, depending on the family. */
 function answerOf(result: unknown): string {

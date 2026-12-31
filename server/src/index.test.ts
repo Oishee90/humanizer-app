@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import worker, { MAX_CHARS, type Env } from './index';
+import worker, { type Env } from './index';
+import { MAX_CHARS } from './prompt';
 
 const SITE = 'https://devauni.github.io';
 const good = { text: 'Hello there.', docType: 'essay', tone: 'neutral' };

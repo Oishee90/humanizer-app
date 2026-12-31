@@ -25,9 +25,10 @@ One run each on 31 December 2026. This is a small check, not a benchmark.
 | Built-in sample after the local rewrite | 100% AI | 100% AI |
 | Same sample rewritten from scratch by Claude Opus (outside the app, same style rules) | 100% AI | 0% AI |
 | Same topic with specific details, written by an AI for this test | 100% AI | 0% AI |
+| AI essay paragraph rewritten by the app's free AI (Llama 3.3 70B) | 100% AI | 100% AI |
 | Opening of Darwin's *Voyage of the Beagle* (human, 1839) | 0% AI | not tested |
 
-The local rewrite changed neither result. A full rewrite or specific details changed QuillBot's result but not ZeroGPT's, which still recognised AI-written sentences.
+The local rewrite changed neither result. The free AI's rewrite did not either. A rewrite by Claude Opus and a version with specific details got past QuillBot but not ZeroGPT. Only the human text passed ZeroGPT.
 
 ## Run it locally
 

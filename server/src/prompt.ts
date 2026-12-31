@@ -1,3 +1,6 @@
+/** Longest paragraph accepted in one request. */
+export const MAX_CHARS = 4000;
+
 export const DOC_NAMES: Record<string, string> = {
   email: 'an email', cover: 'a cover letter', essay: 'an essay', research: 'a research paper', paragraph: 'a short text',
 };

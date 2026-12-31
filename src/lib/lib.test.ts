@@ -82,6 +82,11 @@ describe('scoreText', () => {
     expect(after).toBeGreaterThan(50);
   });
 
+  it('does not praise a smooth AI rewrite that detectors flag', () => {
+    const text = "Artificial intelligence is really changing the world - it's affecting how we work, communicate, and live our lives. We're already seeing it in things like personalized suggestions on social media and advanced systems for diagnosing medical issues. AI has some big advantages, like making us more productive, efficient, and better at solving tough problems quickly. But as it gets more advanced, there are also worries about what it might mean for jobs, keeping our data private, and whether it'll be used for the wrong things. So it's important that people, companies, and governments get a handle on what AI can and can't do.";
+    expect(scoreText(text, 'essay').value!).toBeGreaterThan(45);
+  });
+
   it('does not judge short text', () => expect(scoreText('Too short.', 'email').value).toBeNull());
 
   it('does not simply return a low number for everything', () => {
@@ -94,6 +99,7 @@ describe('review', () => {
   it.each([
     ['Many companies use digital tools.', false],
     ['Today, remote work matters to everyone.', false],
+    ['It changes how we live our lives.', false],
     ['My manager moved the call to noon.', true],
     ['Sales rose by 12% in one quarter.', true],
     ['We met near Dhaka last spring.', true],
