@@ -7,10 +7,10 @@ A small React + TypeScript app that drafts emails, cover letters, essays, resear
 ## What it does
 
 - **Write a draft** from your own points. Anything you did not provide is left as a `[bracketed prompt]`; facts and sources are never invented.
-- **Humanize** a draft or pasted text: removes stock phrases, simplifies wordy language, adds contractions where the tone allows and varies sentence length. Quotations, links and citations are left untouched.
+- **Humanize** with a free AI model (Llama 3.3 70B) that runs on Cloudflare Workers AI. Visitors need no account, key or download. Every paragraph is checked, and a rewrite that loses a number, quotation, citation or link is thrown away.
 - **Pattern score** before and after, with the reasons behind it.
 - **Real detector links** that copy your text and open GPTZero, ZeroGPT or QuillBot.
-- **Optional Claude AI mode** with your own Anthropic API key, for a full rewrite by Claude Opus instead of word swaps. It can follow a sample of your own writing. The key stays in the browser tab.
+- **Optional Claude mode** under More options, with your own paid Anthropic API key. The key stays in the browser tab.
 
 ## About the score
 
@@ -25,9 +25,10 @@ One run each on 31 December 2026. This is a small check, not a benchmark.
 | Built-in sample after the local rewrite | 100% AI | 100% AI |
 | Same sample rewritten from scratch by Claude Opus (outside the app, same style rules) | 100% AI | 0% AI |
 | Same topic with specific details, written by an AI for this test | 100% AI | 0% AI |
+| AI essay paragraph rewritten by the app's free AI (Llama 3.3 70B) | 100% AI | 100% AI |
 | Opening of Darwin's *Voyage of the Beagle* (human, 1839) | 0% AI | not tested |
 
-The local rewrite changed neither result. A full rewrite or specific details changed QuillBot's result but not ZeroGPT's, which still recognised AI-written sentences.
+The local rewrite changed neither result. The free AI's rewrite did not either. A rewrite by Claude Opus and a version with specific details got past QuillBot but not ZeroGPT. Only the human text passed ZeroGPT.
 
 ## Run it locally
 
@@ -47,7 +48,10 @@ npm run dev
 | File | Role |
 | --- | --- |
 | `src/lib/rules.ts` | Phrase replacements and contractions |
-| `src/lib/humanize.ts` | The rewriting engine |
+| `src/lib/onlineAi.ts` | Sends paragraphs to the AI service |
+| `server/` | The AI service (a Cloudflare Worker) |
+| `src/lib/chunks.ts` | Paragraph splitting and fact checks |
+| `src/lib/humanize.ts` | Rule-based cleanup |
 | `src/lib/review.ts` | Generic-sentence check used by the score |
 | `src/lib/score.ts` | The pattern score |
 | `src/lib/drafts.ts` | Form fields and draft templates |
@@ -55,3 +59,16 @@ npm run dev
 | `src/App.tsx` | The interface |
 
 Every push to `main` is tested, built and deployed to GitHub Pages by `.github/workflows/deploy.yml`.
+
+## The AI service
+
+`server/` is a small Cloudflare Worker, so no key is ever in the page. It accepts requests from this site only, limits how fast one visitor can send them, and does not store or log text. Cloudflare's free plan allows 10,000 units of AI use a day, shared by all visitors. When they run out, the app says so and nothing is charged.
+
+```bash
+npx wrangler login
+npm run deploy:api
+```
+
+Put the address it prints in `.env.production` as `VITE_API_URL`.
+
+Built with Llama. Llama 3.3 is licensed under the [Llama 3.3 Community License](https://www.llama.com/llama3_3/license/).

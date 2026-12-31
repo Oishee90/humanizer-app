@@ -48,7 +48,7 @@ async function run(apiKey: string, prompt: string, onText: (text: string) => voi
     return text.trim();
   } catch (error) {
     if (error instanceof ClaudeError || signal.aborted) throw error;
-    if (error instanceof Client.AuthenticationError) throw new ClaudeError('That API key was not accepted. Select "AI rewrite is on" at the top to change it.');
+    if (error instanceof Client.AuthenticationError) throw new ClaudeError('That API key was not accepted. Change it under More options.');
     if (error instanceof Client.RateLimitError) throw new ClaudeError('Rate limit reached. Wait a minute and try again.');
     if (error instanceof Client.APIConnectionError) throw new ClaudeError('Could not reach Claude. Check your connection.');
     if (error instanceof Client.APIError) throw new ClaudeError(`Claude returned an error: ${error.message}`);
