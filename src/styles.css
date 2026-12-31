@@ -79,7 +79,7 @@ textarea { resize: vertical; }
 .editor { min-height: 340px; line-height: 1.6; }
 
 .form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.form label span, .options label span, dialog label span { display: block; font-size: 0.875rem; font-weight: 550; margin-bottom: 5px; }
+.form label span, dialog label span { display: block; font-size: 0.875rem; font-weight: 550; margin-bottom: 5px; }
 .form em { font-style: normal; font-weight: 400; color: var(--muted); }
 .wide, .form label:first-child { grid-column: 1 / -1; }
 .options { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; }
@@ -119,11 +119,10 @@ footer { color: var(--muted); font-size: 0.875rem; padding: 28px 0 36px; }
   .segmented span { padding: 7px 11px; }
 }
 
-h3 { margin: 0; font-size: 1rem; font-weight: 600; }
-.personal { border-top: 1px solid var(--line); padding-top: 18px; display: grid; gap: 12px; }
-.personal ul { list-style: none; display: grid; gap: 18px; }
-.personal li { display: grid; gap: 8px; }
-.personal blockquote { margin: 0; overflow-wrap: anywhere; }
-.personal label span, .personal-inputs label span { display: block; font-size: 0.875rem; font-weight: 550; margin-bottom: 5px; }
-.personal .quiet { justify-self: start; }
-.personal-inputs { display: grid; gap: 14px; }
+.more summary { cursor: pointer; color: var(--muted); font-size: 0.9375rem; font-weight: 550; padding: 4px 0; }
+.more > :not(summary) { margin-top: 14px; }
+.more label span { display: block; font-size: 0.875rem; font-weight: 550; margin-bottom: 5px; }
+.engine { color: var(--muted); font-size: 0.875rem; }
+.link { min-height: 0; padding: 0; border: 0; background: none; color: var(--accent); text-decoration: underline; font-size: inherit; }
+dialog a { color: var(--accent); }
+.panel > .quiet { align-self: start; padding-left: 0; padding-right: 0; }
