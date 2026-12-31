@@ -19,15 +19,15 @@ The percentage is a transparent estimate based on sentences with no specific det
 
 ### What real detectors say
 
-One run each in ZeroGPT on 31 December 2026. This is a small check, not a benchmark.
+One run each on 31 December 2026. This is a small check, not a benchmark.
 
-| Text | ZeroGPT |
-| --- | --- |
-| Built-in sample after the local rewrite | 100% AI |
-| Same topic with made-up details, written by an AI | 100% AI |
-| Opening of Darwin's *Voyage of the Beagle* (human, 1839) | 0% AI |
+| Text | ZeroGPT | QuillBot |
+| --- | --- | --- |
+| Built-in sample after the local rewrite | 100% AI | 100% AI |
+| Same topic with specific details, written by an AI for this test | 100% AI | 0% AI |
+| Opening of Darwin's *Voyage of the Beagle* (human, 1839) | 0% AI | not tested |
 
-Rewording AI text did not change the result, and neither did adding details written by an AI. That is why the app asks you to write the replacement sentences yourself.
+Rewording alone changed nothing. Specific details changed QuillBot's result but not ZeroGPT's, which still recognised AI-written sentences. That is why the app asks you to write the replacement sentences yourself.
 
 ## Run it locally
 

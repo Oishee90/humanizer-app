@@ -35,7 +35,7 @@ export function PersonalPanel({ items, onApply }: Props) {
       ) : (
         <>
           <p className="muted">
-            {items.length === 1 ? 'This sentence' : `These ${items.length} sentences`} could be in anyone's text. Answer with something true, and type it yourself: text written by AI is still flagged, even with details in it.
+            {items.length === 1 ? 'This sentence' : `These ${items.length} sentences`} could be in anyone's text. Answer with something true, and type it yourself: some detectors still flag details written by AI.
           </p>
           <ul>
             {shown.map((item) => <Item key={item.sentence} item={item} onApply={onApply} />)}
