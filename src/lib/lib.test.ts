@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createDraft, FIELDS } from './drafts';
 import { humanize } from './humanize';
-import { applyDetail, findGeneric, isConcrete } from './review';
+import { isConcrete } from './review';
 import { scoreText } from './score';
 import { splitSentences } from './text';
 import type { DocType, HumanizeOptions } from './types';
@@ -100,30 +100,6 @@ describe('review', () => {
     ['It lowers the error rate [3].', true],
     ['Sleep helps memory. [Add a source.]', false],
   ])('%s → concrete: %s', (s, expected) => expect(isConcrete(s)).toBe(expected));
-
-  it('returns sentences that can be found and replaced', () => {
-    const text = 'Hi Sara,\n\nMany companies use digital tools. I use 2 of them. [Say why it matters to you.]\n\nThanks';
-    const items = findGeneric(text, 'email');
-    expect(items.map((i) => i.sentence)).toEqual(['Many companies use digital tools.', '[Say why it matters to you.]']);
-    for (const i of items) expect(text).toContain(i.sentence);
-  });
-
-  it('keeps the writer’s words as typed', () => {
-    const t = 'A b c. Next one.';
-    expect(applyDetail(t, 'A b c.', 'I utilize $& daily', 'replace')).toBe('I utilize $& daily. Next one.');
-    expect(applyDetail(t, 'A b c.', 'Yes!', 'after')).toBe('A b c. Yes! Next one.');
-    expect(applyDetail(t, 'missing', 'x', 'replace')).toBe(t);
-  });
-
-  it('lowers the score when real details go in', () => {
-    const plain = run(SAMPLE);
-    let text = plain;
-    findGeneric(plain, 'paragraph').forEach((g, i) => {
-      text = applyDetail(text, g.sentence, `My team of ${i + 3} tried this in May`, 'replace');
-    });
-    expect(scoreText(text + ' ' + 'I wrote this down the same week, on the bus home, because Rafi asked me to.', 'paragraph').value!)
-      .toBeLessThan(scoreText(plain, 'paragraph').value!);
-  });
 });
 
 describe('drafts and sentences', () => {

@@ -23,10 +23,14 @@ export function AiSettings({ current, onSave, onClose }: Props) {
           onSave(key.trim());
         }}
       >
-        <h2 id="ai-title">Use Claude AI</h2>
+        <h2 id="ai-title">Turn on AI rewrite</h2>
         <p>
-          The app works without this. Add your own Anthropic API key for deeper rewrites and fuller drafts.
+          Claude Opus, a strong AI model, rewrites the whole text instead of swapping words.
+          The result reads better, but some AI detectors can still flag it. It needs an Anthropic API key.
           Anthropic charges your account for what you use.
+        </p>
+        <p>
+          <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noreferrer">Get a key</a>, then paste it here.
         </p>
         <label>
           <span>API key</span>

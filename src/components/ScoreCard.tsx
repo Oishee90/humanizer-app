@@ -6,7 +6,7 @@ const tier = (n: number): string => (n <= 20 ? 'good' : n <= 45 ? 'fair' : 'poor
 
 export function ScoreCard({ before, after }: { before: Score; after: Score }) {
   if (after.value === null) {
-    return <p className="note">Add at least {MIN_WORDS} words to get a pattern score.</p>;
+    return <p className="note">Add at least {MIN_WORDS} words to get a writing score.</p>;
   }
   return (
     <div className="score">
@@ -17,6 +17,8 @@ export function ScoreCard({ before, after }: { before: Score; after: Score }) {
           {before.value !== null && <p className="muted">Original text: {before.value}%</p>}
         </div>
       </div>
+      <details className="more">
+      <summary>What this is based on</summary>
       <ul>
         {after.signals.map((s) => (
           <li key={s.label}>
@@ -29,9 +31,8 @@ export function ScoreCard({ before, after }: { before: Score; after: Score }) {
       {after.phrases.length > 0 && (
         <p className="muted">Still in the text: {[...new Set(after.phrases.map((p) => p.toLowerCase()))].join(', ')}</p>
       )}
-      <p className="note">
-        This counts writing patterns and missing details. It is not an AI detection result, and real detectors can still flag text that scores low here.
-      </p>
+      </details>
+      <p className="note">This is a writing check, not an AI detector. Use the links below for that.</p>
     </div>
   );
 }
