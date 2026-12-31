@@ -6,7 +6,7 @@
   "ai": { "binding": "AI" },
   "vars": {
     "MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-    "ALLOWED_ORIGINS": "https://devauni.github.io,http://localhost:4173,http://localhost:5173"
+    "ALLOWED_ORIGINS": "https://oishee90.github.io,https://devauni.github.io,http://localhost:4173,http://localhost:5173"
   },
   "ratelimits": [
     { "name": "LIMITER", "namespace_id": "4137", "simple": { "limit": 20, "period": 60 } }
