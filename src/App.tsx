@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { AiSettings } from './components/AiSettings';
+import { Logo } from './components/Logo';
 import { ScoreCard } from './components/ScoreCard';
 import { Segmented } from './components/Segmented';
 import { draftWithClaude, rewriteWithClaude } from './lib/claude';
@@ -150,13 +151,19 @@ export function App() {
 
   return (
     <>
-      <header className="top">
-        <h1>Humanizer</h1>
+      <header className="band">
+        <div className="wrap">
+          <div className="top">
+            <span className="brand"><Logo />Plainly</span>
+            <a href="https://github.com/Oishee90/humanizer-app" target="_blank" rel="noreferrer">Source code</a>
+          </div>
+          <h1>Make stiff writing sound natural</h1>
+          <p>Paste your text and get it back in simple, everyday English.</p>
+        </div>
       </header>
 
-      <main>
-        <p className="lede">Paste your text and get a natural rewrite.</p>
-
+      <main className="wrap">
+        <div className="workspace">
         <Segmented
           label="Document type"
           className="types"
@@ -283,7 +290,7 @@ export function App() {
                   }}
                 />
                 <div className="actions">
-                  <button type="button" disabled={!result} onClick={() => void copy()}>Copy</button>
+                  <button type="button" className="primary" disabled={!result || busy !== null} onClick={() => void copy()}>Copy</button>
                   <button type="button" disabled={!result} onClick={download}>Download</button>
                 </div>
                 {busy !== 'rewrite' && result && (
@@ -304,13 +311,28 @@ export function App() {
                 )}
               </>
             ) : (
-              <p className="empty">Your rewritten text will show here.</p>
+              <div className="empty">
+                <p>Your rewritten text will show here.</p>
+                <dl>
+                  <dt>Before</dt>
+                  <dd>It is important to note that numerous companies utilize digital tools in order to facilitate communication.</dd>
+                  <dt>After</dt>
+                  <dd>Lots of companies use digital tools to make communication easier.</dd>
+                </dl>
+              </div>
             )}
           </section>
         </div>
+        </div>
+
+        <ul className="facts">
+          <li><strong>Checks your facts</strong>If a rewrite loses a number, quote, link or citation, it is thrown away.</li>
+          <li><strong>Fits what you write</strong>Emails, cover letters, essays, research papers and short paragraphs.</li>
+          <li><strong>Free, with no sign-up</strong>Everyone shares a daily limit that resets at midnight UTC.</li>
+        </ul>
       </main>
 
-      <footer>
+      <footer className="wrap">
         {apiKey
           ? 'Your text is sent from this browser to Anthropic when you create a draft or humanize.'
           : usesOnlineAi ? 'Your text is sent to an AI model on Cloudflare when you humanize. This app does not store it. Built with Llama.'
