@@ -1,4 +1,6 @@
-# Humanizer
+<img src="public/favicon.svg" alt="" width="64">
+
+# Plainly
 
 A small React + TypeScript app that drafts emails, cover letters, essays, research papers and paragraphs, then rewrites them in plain, natural English.
 
