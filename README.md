@@ -2,7 +2,7 @@
 
 A small React + TypeScript app that drafts emails, cover letters, essays, research papers and paragraphs, then rewrites them in plain, natural English.
 
-**Live app:** https://devauni.github.io/humanizer-app/
+**Live app:** https://oishee90.github.io/humanizer-app/
 
 ## What it does
 
