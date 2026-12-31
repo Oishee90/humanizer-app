@@ -23,7 +23,7 @@ export function AiSettings({ current, onSave, onClose }: Props) {
           onSave(key.trim());
         }}
       >
-        <h2 id="ai-title">Turn on AI rewrite</h2>
+        <h2 id="ai-title">Use Claude</h2>
         <p>
           Claude Opus, a strong AI model, rewrites the whole text instead of swapping words.
           The result reads better, but some AI detectors can still flag it. It needs an Anthropic API key.

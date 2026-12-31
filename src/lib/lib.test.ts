@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { cleanAnswer, keepsFacts, toBlocks } from './chunks';
 import { createDraft, FIELDS } from './drafts';
 import { humanize } from './humanize';
 import { isConcrete } from './review';
@@ -100,6 +101,28 @@ describe('review', () => {
     ['It lowers the error rate [3].', true],
     ['Sleep helps memory. [Add a source.]', false],
   ])('%s → concrete: %s', (s, expected) => expect(isConcrete(s)).toBe(expected));
+});
+
+describe('AI rewrite helpers', () => {
+  it('leaves greetings, headings and lists alone and keeps the layout', () => {
+    const text = 'Hi Sara,\n\nI wanted to ask if we can move the call to Friday.\n\n- a list item with quite a few words in it\n\nThanks,\nLee';
+    const blocks = toBlocks(text);
+    expect(blocks.map((b) => b.text).join('\n')).toBe(text);
+    expect(blocks.filter((b) => b.rewrite).map((b) => b.text)).toEqual(['I wanted to ask if we can move the call to Friday.']);
+  });
+
+  it('removes chat wrapping from answers', () => {
+    expect(cleanAnswer("Here's the rewritten paragraph:\n\nCosts fell.")).toBe('Costs fell.');
+    expect(cleanAnswer('"Costs fell."')).toBe('Costs fell.');
+    expect(cleanAnswer('Here is why costs fell: rent.')).toBe('Here is why costs fell: rent.');
+  });
+
+  it('rejects rewrites that lose facts or run away', () => {
+    const src = 'Sales rose 12% in 2020 (Lee, 2021), and staff said "it helped" a lot.';
+    expect(keepsFacts(src, 'Staff said "it helped" a lot, and sales went up 12% in 2020 (Lee, 2021).')).toBe(true);
+    expect(keepsFacts(src, 'Staff said "it helped" a lot, and sales went up in 2020 (Lee, 2021).')).toBe(false);
+    expect(keepsFacts(src, 'Sales rose.')).toBe(false);
+  });
 });
 
 describe('drafts and sentences', () => {

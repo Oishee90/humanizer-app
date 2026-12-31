@@ -5,6 +5,7 @@ import { Segmented } from './components/Segmented';
 import { draftWithClaude, rewriteWithClaude } from './lib/claude';
 import { createDraft, FIELDS, type Values } from './lib/drafts';
 import { humanize } from './lib/humanize';
+import { hasOnlineAi, rewriteOnline } from './lib/onlineAi';
 import { scoreText } from './lib/score';
 import { countWords } from './lib/text';
 import { DEFAULT_TONE, DOC_LABELS, type DocType, type Strength, type Tone } from './lib/types';
@@ -48,6 +49,7 @@ export function App() {
 
   const before = useMemo(() => scoreText(original, docType), [original, docType]);
   const after = useMemo(() => scoreText(result, docType), [result, docType]);
+  const usesOnlineAi = !apiKey && hasOnlineAi && strength === 'full';
   const fields = FIELDS[docType];
   const canDraft = fields.every((f) => !f.required || values[f.id]?.trim());
 
@@ -68,7 +70,7 @@ export function App() {
     }
   };
 
-  const withClaude = async (kind: 'draft' | 'rewrite', job: (signal: AbortSignal) => Promise<void>) => {
+  const withAi = async (kind: 'draft' | 'rewrite', job: (signal: AbortSignal) => Promise<void>) => {
     const controller = new AbortController();
     request.current = controller;
     setBusy(kind);
@@ -93,7 +95,7 @@ export function App() {
     }
     setMode('text');
     setText('');
-    await withClaude('draft', async (signal) => {
+    await withAi('draft', async (signal) => {
       setText(await draftWithClaude(apiKey, docType, values, setText, signal));
     });
   };
@@ -105,9 +107,17 @@ export function App() {
     const options = { docType, tone, strength };
     if (apiKey) {
       setResult('');
-      await withClaude('rewrite', async (signal) => {
+      await withAi('rewrite', async (signal) => {
         setResult(await rewriteWithClaude(apiKey, text, options, voice, setResult, signal));
         setStatus('Rewritten with Claude');
+      });
+    } else if (usesOnlineAi) {
+      setResult('');
+      await withAi('rewrite', async (signal) => {
+        const out = await rewriteOnline(text, options, setResult, setStatus, signal);
+        setResult(out.text);
+        setStatus(out.kept === 0 ? 'Rewritten with AI'
+          : `Rewritten with AI. ${out.kept} ${out.kept === 1 ? 'paragraph' : 'paragraphs'} only lightly edited to keep the facts right.`);
       });
     } else {
       const out = humanize(text, options);
@@ -142,9 +152,6 @@ export function App() {
     <>
       <header className="top">
         <h1>Humanizer</h1>
-        <button type="button" className="quiet" onClick={() => setSettingsOpen(true)}>
-          {apiKey ? 'AI rewrite is on' : 'Turn on AI rewrite'}
-        </button>
       </header>
 
       <main>
@@ -216,14 +223,11 @@ export function App() {
                     Humanize
                   </button>
                 )}
-                {apiKey ? (
-                  <p className="engine">AI rewrite is on. Claude Opus rewrites the whole text.</p>
-                ) : (
-                  <p className="engine">
-                    Basic cleanup is on: it only swaps stock words.{' '}
-                    <button type="button" className="link" onClick={() => setSettingsOpen(true)}>Turn on AI rewrite</button>
-                  </p>
-                )}
+                <p className="engine">
+                  {apiKey ? 'Claude Opus rewrites the whole text.'
+                    : usesOnlineAi ? 'Free AI rewrites the whole text. No account or key needed.'
+                    : 'Only stock words are swapped.'}
+                </p>
                 <details className="more">
                   <summary>More options</summary>
                   <div className="options">
@@ -238,8 +242,8 @@ export function App() {
                     <label>
                       <span>How much to change</span>
                       <select value={strength} disabled={busy !== null} onChange={(e) => setStrength(e.target.value as Strength)}>
-                        <option value="light">A little</option>
-                        <option value="full">A lot</option>
+                        <option value="light">Just stock words</option>
+                        <option value="full">Rewrite everything</option>
                       </select>
                     </label>
                   </div>
@@ -249,6 +253,9 @@ export function App() {
                       <textarea rows={3} value={voice} disabled={busy !== null} placeholder="Paste something you wrote yourself" onChange={(e) => setVoice(e.target.value)} />
                     </label>
                   )}
+                  <button type="button" className="link" disabled={busy !== null} onClick={() => setSettingsOpen(true)}>
+                    {apiKey ? 'Change or remove Claude key' : 'Use Claude instead (paid, needs a key)'}
+                  </button>
                 </details>
               </>
             )}
@@ -306,6 +313,7 @@ export function App() {
       <footer>
         {apiKey
           ? 'Your text is sent from this browser to Anthropic when you create a draft or humanize.'
+          : usesOnlineAi ? 'Your text is sent to an AI model on Cloudflare when you humanize. This app does not store it. Built with Llama.'
           : 'Your text stays in this browser. Nothing is uploaded.'}
       </footer>
 

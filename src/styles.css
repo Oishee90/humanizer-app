@@ -123,6 +123,6 @@ footer { color: var(--muted); font-size: 0.875rem; padding: 28px 0 36px; }
 .more > :not(summary) { margin-top: 14px; }
 .more label span { display: block; font-size: 0.875rem; font-weight: 550; margin-bottom: 5px; }
 .engine { color: var(--muted); font-size: 0.875rem; }
-.link { min-height: 0; padding: 0; border: 0; background: none; color: var(--accent); text-decoration: underline; font-size: inherit; }
+.link { justify-self: start; min-height: 0; padding: 0; border: 0; background: none; color: var(--accent); text-decoration: underline; font-size: inherit; }
 dialog a { color: var(--accent); }
 .panel > .quiet { align-self: start; padding-left: 0; padding-right: 0; }
