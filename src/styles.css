@@ -118,3 +118,12 @@ footer { color: var(--muted); font-size: 0.875rem; padding: 28px 0 36px; }
   .panel { padding: 16px; }
   .segmented span { padding: 7px 11px; }
 }
+
+h3 { margin: 0; font-size: 1rem; font-weight: 600; }
+.personal { border-top: 1px solid var(--line); padding-top: 18px; display: grid; gap: 12px; }
+.personal ul { list-style: none; display: grid; gap: 18px; }
+.personal li { display: grid; gap: 8px; }
+.personal blockquote { margin: 0; overflow-wrap: anywhere; }
+.personal label span, .personal-inputs label span { display: block; font-size: 0.875rem; font-weight: 550; margin-bottom: 5px; }
+.personal .quiet { justify-self: start; }
+.personal-inputs { display: grid; gap: 14px; }

@@ -1,4 +1,5 @@
 import { CONTRACTIONS, RULES } from './rules';
+import { isConcrete, longSentences } from './review';
 import { countWords, isProse, protect, splitSentences } from './text';
 import type { DocType } from './types';
 
@@ -54,9 +55,22 @@ export function scoreText(text: string, docType: DocType): Score {
   const sentences = masked.split('\n').filter(isProse).flatMap(splitSentences);
   const parts: { weight: number; signal: Signal }[] = [];
 
+  const full = longSentences(text);
+  if (full.length > 0) {
+    const generic = full.filter((s) => !isConcrete(s)).length;
+    parts.push({
+      weight: 60,
+      signal: {
+        label: 'Generic sentences',
+        detail: generic === 0 ? 'All have a specific detail' : `${generic} of ${full.length}`,
+        level: generic / full.length,
+      },
+    });
+  }
+
   const density = (phrases.length / words) * 100;
   parts.push({
-    weight: 45,
+    weight: 25,
     signal: {
       label: 'Stock phrases',
       detail: phrases.length === 0 ? 'None found' : `${phrases.length} found`,
@@ -70,7 +84,7 @@ export function scoreText(text: string, docType: DocType): Score {
     const sd = Math.sqrt(lengths.reduce((a, n) => a + (n - mean) ** 2, 0) / lengths.length);
     const level = clamp((0.6 - sd / mean) / 0.4);
     parts.push({
-      weight: 30,
+      weight: 15,
       signal: {
         label: 'Sentence rhythm',
         detail: level > 0.6 ? 'Very even lengths' : level > 0.25 ? 'Some variety' : 'Good variety',
@@ -81,7 +95,7 @@ export function scoreText(text: string, docType: DocType): Score {
     const openers = sentences.map((s) => s.match(/^[^\p{L}\uE000]*([\p{L}'’]+|\uE000)/u)?.[1]?.toLowerCase() ?? '');
     const repeats = openers.filter((o, i) => i > 0 && o !== '' && o === openers[i - 1]).length;
     parts.push({
-      weight: 15,
+      weight: 8,
       signal: {
         label: 'Sentence openers',
         detail: repeats === 0 ? 'No back-to-back repeats' : `${repeats} back-to-back repeat${repeats > 1 ? 's' : ''}`,
@@ -95,7 +109,7 @@ export function scoreText(text: string, docType: DocType): Score {
     const stiff = CONTRACTIONS.reduce(
       (n, [full]) => n + (masked.match(new RegExp(`\\b${full}\\b`, 'gi'))?.length ?? 0), 0);
     parts.push({
-      weight: 10,
+      weight: 5,
       signal: {
         label: 'Stiff wording',
         detail: stiff === 0 ? 'None found' : `${stiff} missing contraction${stiff > 1 ? 's' : ''}`,
